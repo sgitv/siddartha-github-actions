@@ -1,0 +1,17 @@
+name: adding_two_number
+on:
+  workflow_dispatch:
+    inputs:
+      first_number:
+        description: 'enter first number'
+      second_number:
+        description: 'enter second number'
+jobs:
+  sum:
+    runs-on: ubuntu-latest
+    steps:
+      - name: add numbers
+        run: |
+          result=$((${{github.event.inputs.first_number}}+${{github.event.inputs.second_number}}))
+          echo "sum of two numbers is ${result}"
+  
